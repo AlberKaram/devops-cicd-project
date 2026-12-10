@@ -37,14 +37,17 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+
       - name: Run Trivy Security Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: 'v0.77.0'
           scan-type: fs
           scan-ref: .
+          trivy-config: trivy.yaml
           scanners: vuln,misconfig,secret
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          trivy-args: '--include-dev-deps'
           format: table
           exit-code: '1'
+
