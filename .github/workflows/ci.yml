@@ -45,5 +45,6 @@ jobs:
           scanners: vuln,misconfig,secret
           severity: HIGH,CRITICAL
           ignore-unfixed: true
+          trivy-args: '--include-dev-deps'
           format: table
           exit-code: '1'
